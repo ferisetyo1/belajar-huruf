@@ -6,6 +6,7 @@ Game belajar huruf A–Z untuk anak, mirip [kebun-huruf](https://yuksinau.web.id
 Responsif: satu kolom di ponsel, dua kolom di desktop, tanpa scroll di layar desktop.
 
 **Pembuat:** [Feri Setyo Efendi](https://portofolioku-feri.vercel.app/)
+**Dukung:** [Traktir kopi di Teer](https://teer.id/ferisetyoe)
 
 ## Jalankan
 

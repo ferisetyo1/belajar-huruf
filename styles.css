@@ -159,6 +159,11 @@ body.is-talking .primary .ico { animation: pulse .52s ease-in-out infinite alter
 .topbar, .activities, .credit { grid-column: 1 / -1; }
 
 .credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 8px;
   margin: -6px 0 0;
   text-align: center;
   font-size: 12.5px;
@@ -175,6 +180,19 @@ body.is-talking .primary .ico { animation: pulse .52s ease-in-out infinite alter
 }
 
 .credit a:hover { color: var(--coral); }
+
+.credit-sep { opacity: .6; }
+
+.credit-donate {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #FFF0C4;
+  color: #6F5310 !important;
+  text-decoration: none !important;
+  font-weight: 700;
+}
+
+.credit-donate:hover { background: #FFE49B; color: #5C440D !important; }
 
 /* ---------- top bar ---------- */
 .topbar {
@@ -600,6 +618,7 @@ dialog.sheet[open],
 
 @media (max-width: 400px) {
   .brand { font-size: 14px; }
+  .credit-sep { display: none; }
   .stars { font-size: 12px; padding: 8px; gap: 4px; }
   .stars-label { display: none; }
   .chip--solid { font-size: 12px; padding: 8px 10px; }
