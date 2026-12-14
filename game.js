@@ -28,7 +28,7 @@ try {
 } catch {}
 
 function save() {
-  $("starCount").textContent = `${stars} bintang`;
+  $("starCount").textContent = stars;
   try {
     localStorage.setItem(store, JSON.stringify({ letters: [...learned], stars, friend: person }));
   } catch {}
@@ -117,6 +117,7 @@ function quiet() {
     try { src.stop(); } catch {}
   }
   spoken.length = 0;
+  document.body.classList.remove("is-talking");
   duck(false);
 }
 
@@ -124,6 +125,7 @@ async function say(...keys) {
   startSound();
   quiet();
   duck(true);
+  document.body.classList.add("is-talking");
   try {
     const list = await Promise.all(keys.map(clip));
     let at = ctx.currentTime + 0.03;
@@ -142,6 +144,7 @@ async function say(...keys) {
       audioBroken = true;
       console.warn("Audio tidak bisa dimuat. Jalankan lewat server lokal, mis. `npx serve .`", err);
     }
+    document.body.classList.remove("is-talking");
     duck(false);
   }
 }
@@ -157,6 +160,37 @@ function pop(el, kind = "hop") {
   el.animate(seq.map((transform) => ({ transform })), { duration: 480, easing: "ease-out", id: "pop" });
 }
 
+function crossfade(el) {
+  if (reduce.matches || !el) return;
+  el.animate(
+    [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }],
+    { duration: 240, easing: "cubic-bezier(.2, .8, .3, 1)", id: "fade" }
+  );
+}
+
+function flyStar(from) {
+  if (reduce.matches || !from) return;
+  const a = from.getBoundingClientRect();
+  const b = $("starCount").getBoundingClientRect();
+  const x = a.left + a.width / 2;
+  const y = a.top + a.height / 2;
+  const dx = b.left + b.width / 2 - x;
+  const dy = b.top + b.height / 2 - y;
+  const star = document.createElement("span");
+  star.className = "fly";
+  star.textContent = "★";
+  star.style.left = `${x}px`;
+  star.style.top = `${y}px`;
+  document.body.append(star);
+  const anim = star.animate([
+    { transform: "translate(-50%, -50%) scale(.5)", opacity: 0 },
+    { transform: "translate(-50%, -50%) scale(1.4)", opacity: 1, offset: .18 },
+    { transform: `translate(calc(-50% + ${dx * .55}px), calc(-50% + ${dy * .5 - 70}px)) scale(1.1)`, opacity: 1, offset: .6 },
+    { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.35)`, opacity: 0 },
+  ], { duration: 760, easing: "cubic-bezier(.35, .6, .4, 1)" });
+  anim.onfinish = () => star.remove();
+}
+
 function render() {
   const upper = ABC[idx];
   $("pair").textContent = upper + upper.toLowerCase();
@@ -165,7 +199,23 @@ function render() {
   $("item").textContent = ITEMS[idx];
   $("item").setAttribute("aria-label", `${WORDS[idx]}. Ketuk untuk mendengar dua kali.`);
   $("buddy").querySelector("use").setAttribute("href", `#friend-${person || "bimo"}`);
+  $("switchFriend").querySelector("use").setAttribute("href", `#friend-${person || "bimo"}`);
+  $("pos").textContent = `${idx + 1} / 26`;
+  crossfade($("pair"));
+  crossfade($("word"));
+  crossfade($("item"));
   save();
+}
+
+function preloadNeighbours() {
+  if (!ctx) return;
+  setTimeout(() => {
+    if (!ctx) return;
+    for (const d of [-1, 1]) {
+      const j = (idx + d + 26) % 26;
+      for (const k of [`l${j}`, `s${j}`, `w${j}`]) clip(k).catch(() => {});
+    }
+  }, 900);
 }
 
 function showLetter(i, greeting = false) {
@@ -178,18 +228,21 @@ function showLetter(i, greeting = false) {
       stars++;
       suffix = learned.size === 26 ? "done" : "star";
       bell();
+      flyStar($("pair"));
       pop($("starCount"), "shake");
     }
     save();
   }
   say(...(greeting ? [person] : []), `l${idx}`, `s${idx}`, ...(suffix ? [suffix] : []));
-  pop($("pair"));
-  pop($("item"));
+  preloadNeighbours();
 }
 
 function pickFriend(force = false) {
   quiet();
   if (!person || force) {
+    document.querySelectorAll(".friend").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.person === person));
+    });
     $("pick").hidden = false;
     document.querySelector(".app").inert = true;
   }
@@ -270,13 +323,13 @@ function round() {
       b.setAttribute("aria-label", `Huruf ${ABC[i]}`);
     }
     b.onclick = () => {
-      if (won) return;
+      if (won || b.classList.contains("wrong")) return;
       if (i === target) {
         b.classList.add("correct");
         pop(b);
-        win();
+        win(b);
       } else {
-        b.disabled = true;
+        b.classList.add("wrong");
         pop(b, "shake");
         $("feedback").textContent = "Coba lagi, yuk!";
         say("again", mode === "match" ? "match" : "ask", `l${target}`);
@@ -291,15 +344,17 @@ function ask() {
   if (mode === "trace") say("trace", `l${target}`);
   else say(mode === "match" ? "match" : "ask", `l${target}`);
   $("questionText").textContent = mode === "trace"
-    ? `Tebalkan huruf ${lower ? ABC[target].toLowerCase() : ABC[target]}`
+    ? `Dengarkan huruf ${lower ? ABC[target].toLowerCase() : ABC[target]}`
     : mode === "match" ? `Mana gambar untuk ${ABC[target]}?` : "Dengarkan";
 }
 
-function win() {
+function win(from) {
   won = true;
   stars++;
   save();
   bell();
+  flyStar(from || $("feedback"));
+  pop($("starCount"), "shake");
   say("good", `s${target}`);
   $("feedback").textContent = `${ABC[target]} untuk ${WORDS[target]}!`;
   $("more").hidden = false;
@@ -383,6 +438,7 @@ document.querySelectorAll(".friend").forEach((b) => {
 });
 
 $("openLetters").onclick = () => { buildGrid(); $("letters").showModal(); };
+$("switchFriend").onclick = () => pickFriend(true);
 $("closeLetters").onclick = () => { quiet(); $("letters").close(); };
 $("letters").oncancel = quiet;
 $("letters").onclose = quiet;
@@ -438,5 +494,4 @@ addEventListener("visibilitychange", () => {
 
 render();
 $("music").setAttribute("aria-pressed", String(musicOn));
-$("pick").hidden = false;
-document.querySelector(".app").inert = true;
+pickFriend(true);

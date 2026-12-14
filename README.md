@@ -20,6 +20,9 @@ Audio diambil lewat `fetch`, jadi harus lewat server (buka `index.html` langsung
 - **Gambar mana?** — pilih gambar untuk huruf yang disebut.
 - **Tebalkan** — tebalkan huruf di kanvas (bisa huruf besar/kecil), dinilai dari cakupan coretan.
 - **Bintang** — 1 bintang tiap 5 huruf baru dan tiap permainan selesai; progres huruf + teman disimpan di `localStorage`.
+- **Ganti teman** — tombol avatar di kanan atas membuka pilihan Bimo/Lala kapan saja.
+- **Posisi huruf** — pill `7 / 26` di kartu huruf.
+- **Animasi** — karakter bernapas dan berkedip, mulut bergerak saat suara diputar, bintang terbang ke penghitung, sheet muncul dengan transisi. Semua dimatikan pada `prefers-reduced-motion`.
 - Keyboard: `←` `→` pindah huruf, `A–Z` lompat ke huruf, `Esc` tutup permainan.
 - Menghormati `prefers-reduced-motion`.
 
