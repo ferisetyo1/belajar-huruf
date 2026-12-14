@@ -96,7 +96,17 @@ function quiet() {
   }
   spoken.length = 0;
   document.body.classList.remove("is-talking");
+  endTalk();
+}
+
+function endTalk() {
   duck(false);
+  if (afterTalk) {
+    setPose(afterTalk, 1400);
+    afterTalk = "";
+  } else {
+    setPose("idle");
+  }
 }
 
 async function say(...keys) {
@@ -104,6 +114,7 @@ async function say(...keys) {
   quiet();
   duck(true);
   document.body.classList.add("is-talking");
+  setPose("talk");
   try {
     const list = await Promise.all(keys.map(clip));
     let at = ctx.currentTime + 0.03;
@@ -123,7 +134,7 @@ async function say(...keys) {
       console.warn("Audio tidak bisa dimuat. Jalankan lewat server lokal, mis. `npx serve .`", err);
     }
     document.body.classList.remove("is-talking");
-    duck(false);
+    endTalk();
   }
 }
 
@@ -169,6 +180,31 @@ function flyStar(from) {
   anim.onfinish = () => star.remove();
 }
 
+/* ---------------- companion poses ---------------- */
+
+const SPRITE = { bimo: "bimo", lala: "lala" };
+let poseBack = 0;
+let poseLayer = 0;
+let afterTalk = "";
+
+function setPose(pose, hold = 0) {
+  const wrap = $("buddy");
+  if (!wrap) return;
+  const who = SPRITE[person] || SPRITE.bimo;
+  clearTimeout(poseBack);
+  if (wrap.dataset.pose !== pose) {
+    const layers = wrap.querySelectorAll("img");
+    poseLayer = 1 - poseLayer;
+    const next = layers[poseLayer];
+    next.src = `assets/sprites/${who}-${pose}.png`;
+    next.classList.add("is-on");
+    layers[1 - poseLayer].classList.remove("is-on");
+    wrap.dataset.pose = pose;
+  }
+  wrap.classList.toggle("is-jump", pose === "jump");
+  if (hold) poseBack = setTimeout(() => setPose("idle"), hold);
+}
+
 function render() {
   const upper = ABC[idx];
   $("pair").textContent = upper + upper.toLowerCase();
@@ -176,8 +212,8 @@ function render() {
   $("word").innerHTML = `<b>${WORDS[idx][0]}</b>${WORDS[idx].slice(1)}`;
   $("item").textContent = ITEMS[idx];
   $("item").setAttribute("aria-label", `${WORDS[idx]}. Ketuk untuk mendengar dua kali.`);
-  $("buddy").querySelector("use").setAttribute("href", `#friend-${person || "bimo"}`);
-  $("switchFriend").querySelector("use").setAttribute("href", `#friend-${person || "bimo"}`);
+  $("avatarImg").src = `assets/sprites/${SPRITE[person] || SPRITE.bimo}-head.png`;
+  if (!$("buddy").dataset.pose) setPose("idle");
   $("pos").textContent = `${idx + 1} / 26`;
   crossfade($("pair"));
   crossfade($("word"));
@@ -230,6 +266,7 @@ function start(name) {
   person = name;
   $("pick").hidden = true;
   document.querySelector(".app").inert = false;
+  $("buddy").dataset.pose = "";
   render();
   showLetter(idx, true);
   pop($("buddy"), "shake");
@@ -311,6 +348,7 @@ function round() {
         pop(b, "shake");
         $("feedback").textContent = "Coba lagi, yuk!";
         say("again", mode === "match" ? "match" : "ask", `l${target}`);
+        afterTalk = "uh";
       }
     };
     $("choices").append(b);
@@ -334,6 +372,7 @@ function win(from) {
   flyStar(from || $("feedback"));
   pop($("starCount"), "shake");
   say("good", `s${target}`);
+  afterTalk = "cheer";
   $("feedback").textContent = `${ABC[target]} untuk ${WORDS[target]}!`;
   $("more").hidden = false;
   pop($("more"));
@@ -479,11 +518,24 @@ addEventListener("visibilitychange", () => {
   }
 });
 
+// Sesekali teman bergerak (sapa, loncat, sorak) supaya tidak kaku.
+setInterval(() => {
+  if (!person || !$("pick").hidden || document.hidden) return;
+  if (document.body.classList.contains("is-talking") || !$("activity").hidden) return;
+  const pose = ["wave", "jump", "cheer"][Math.floor(Math.random() * 3)];
+  setPose(pose, pose === "jump" ? 1150 : 1300);
+}, 7000);
+
 /* ---------------- boot ---------------- */
 
 render();
 $("music").setAttribute("aria-pressed", String(musicOn));
 pickFriend(true);
+
+// Decode every pose up front so the crossfade never waits on the network.
+for (const who of ["bimo", "lala"]) for (const pose of ["idle", "wave", "cheer", "jump", "talk", "uh", "head"]) {
+  new Image().src = `assets/sprites/${who}-${pose}.png`;
+}
 
 const splash = $("splash");
 if (splash) {

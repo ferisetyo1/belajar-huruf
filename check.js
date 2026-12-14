@@ -29,3 +29,6 @@ for (const voice of ["bimo", "lala"]) for (const key of [voice, ...keys]) {
 
 console.log(`ok — 26 huruf, ${26 * 3 + keys.length} klip × 2 suara`);
 assert(existsSync(`${__dirname}/assets/audio/bgm/playtime-bounce.mp3`), "musik latar hilang");
+for (const voice of ["bimo", "lala"]) for (const pose of ["idle", "wave", "cheer", "jump", "talk", "uh", "head"]) {
+  assert(existsSync(`${__dirname}/assets/sprites/${voice}-${pose}.png`), `sprite hilang: ${voice}-${pose}.png`);
+}

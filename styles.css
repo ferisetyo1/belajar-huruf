@@ -70,13 +70,23 @@ body::after {
 
 .splash-inner { display: grid; justify-items: center; text-align: center; }
 
-.splash-mark {
-  width: clamp(96px, 24vw, 128px);
-  height: auto;
-  aspect-ratio: 1;
-  border-radius: 26%;
-  box-shadow: 0 18px 34px #2A554033;
-  animation: splash-pop .7s cubic-bezier(.2, .9, .3, 1.2) both, splash-float 2.6s .7s ease-in-out infinite;
+.splash-cast {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(4px, 2.5vw, 20px);
+  height: clamp(104px, 28vw, 158px);
+}
+.splash-kid {
+  height: 100%;
+  width: auto;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 10px 14px #2A554026);
+  animation: splash-pop .6s cubic-bezier(.22, .9, .3, 1.15) both, splash-hop 1.9s .6s ease-in-out infinite;
+}
+.splash-kid--lala { animation-delay: .1s, 1.05s; }
+@keyframes splash-hop {
+  0%, 100% { transform: translateY(0) rotate(-1.2deg) scale(1); }
+  50% { transform: translateY(-9px) rotate(1.2deg) scale(1.015); }
 }
 @keyframes splash-pop {
   from { transform: scale(.72) translateY(12px); opacity: 0; }
@@ -117,6 +127,20 @@ body::after {
 }
 
 .splash-note { margin: 10px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--ink-soft); }
+.splash-dots { display: inline-flex; gap: 3px; margin-left: 4px; vertical-align: baseline; }
+.splash-dots i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: splash-dot 1.05s ease-in-out infinite;
+}
+.splash-dots i:nth-child(2) { animation-delay: .14s; }
+.splash-dots i:nth-child(3) { animation-delay: .28s; }
+@keyframes splash-dot {
+  0%, 70%, 100% { transform: translateY(0); opacity: .35; }
+  35% { transform: translateY(-4px); opacity: 1; }
+}
 
 /* ---------- scenery ---------- */
 .scenery { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
@@ -158,31 +182,20 @@ body::after {
 }
 
 /* ---------- characters ---------- */
-.eye {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: blink 5.4s infinite;
+.buddy { animation: breathe 5.2s ease-in-out infinite; }
+.friend .poses { animation: breathe 5.6s ease-in-out infinite; }
+.friend:nth-child(2) .poses { animation-delay: -1.8s; }
+.buddy.is-jump { animation: buddy-jump 1.05s cubic-bezier(.32, .7, .35, 1); }
+@keyframes buddy-jump {
+  0%, 100% { transform: translateY(0); }
+  20% { transform: translateY(2%); }
+  38% { transform: translateY(-11%); }
+  62% { transform: translateY(0); }
+  78% { transform: translateY(-4%); }
 }
-@keyframes blink {
-  0%, 92%, 100% { transform: scaleY(1); }
-  94.5% { transform: scaleY(.06); }
-}
-
-.mouth {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-body.is-talking .mouth { animation: talk .24s ease-in-out infinite alternate; }
-@keyframes talk {
-  from { transform: scaleY(1); }
-  to { transform: scaleY(3.1); }
-}
-
-.buddy, .friend svg { animation: breathe 4.6s ease-in-out infinite; }
-.friend:nth-child(2) svg { animation-delay: -1.4s; }
 @keyframes breathe {
   0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-1.4%) scale(1.014); }
+  50% { transform: translateY(-1.1%) scale(1.012); }
 }
 
 body.is-talking .primary .ico { animation: pulse .52s ease-in-out infinite alternate; }
@@ -438,7 +451,7 @@ body.is-talking .primary .ico { animation: pulse .52s ease-in-out infinite alter
 .chip:active { transform: scale(.96); }
 
 .avatar { overflow: hidden; background: var(--pill); }
-.avatar svg { width: 34px; height: 34px; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 
 /* ---------- cards ---------- */
 .card {
@@ -490,13 +503,23 @@ body.is-talking .primary .ico { animation: pulse .52s ease-in-out infinite alter
 
 .buddy {
   position: absolute;
-  right: clamp(4px, 2%, 32px);
-  bottom: 108px;
-  height: min(17vw, 25vh, 196px);
-  width: auto;
-  aspect-ratio: 124 / 212;
+  right: clamp(0px, 1%, 20px);
+  bottom: 106px;
+  width: 0;
+  height: min(18vw, 25vh, 210px);
+  transform-origin: 100% 100%;
   pointer-events: none;
 }
+.buddy > img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  opacity: 0;
+  transition: opacity .32s ease;
+}
+.buddy > img.is-on { opacity: 1; }
 
 .controls {
   display: flex;
@@ -762,8 +785,17 @@ dialog.sheet[open],
   cursor: pointer;
 }
 .friend:focus-visible, .friend:hover, .friend[aria-pressed="true"] { border-color: var(--coral); }
-.friend svg { height: clamp(120px, 22vw, 170px); width: auto; aspect-ratio: 124 / 212; }
-
+.friend .poses { display: grid; }
+.friend .poses img {
+  grid-area: 1 / 1;
+  height: clamp(140px, 24vw, 190px);
+  width: auto;
+  object-fit: contain;
+  transition: opacity .34s ease;
+}
+.friend .pose-hi { opacity: 0; }
+.friend:hover .pose-hi, .friend[aria-pressed="true"] .pose-hi { opacity: 1; }
+.friend:hover img:not(.pose-hi), .friend[aria-pressed="true"] img:not(.pose-hi) { opacity: 0; }
 /* ---------- a11y ---------- */
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
@@ -786,7 +818,8 @@ dialog.sheet[open],
   .chip--round { width: 40px; height: 40px; font-size: 18px; }
   .pair { font-size: min(28vw, 24vh, 200px); }
   .card--letter { min-height: 300px; }
-  .buddy { bottom: 92px; height: clamp(110px, 30vw, 168px); }
+  .buddy { bottom: 100px; height: clamp(130px, 32vw, 190px); }
+  .friend .poses img { height: clamp(120px, 30vw, 165px); }
   .card--item { grid-template-columns: auto 1fr; place-items: center start; justify-items: start; text-align: left; gap: 4px 16px; }
   .card--item .item { grid-row: span 2; width: clamp(110px, 32vw, 150px); font-size: clamp(56px, 14vw, 88px); }
   .word { margin: 0; font-size: clamp(28px, 8vw, 40px); }
@@ -799,7 +832,7 @@ dialog.sheet[open],
 
 @media (max-height: 620px) and (min-width: 821px) {
   .pair { font-size: clamp(80px, 12vw, 160px); }
-  .buddy { height: clamp(90px, 12vw, 140px); }
+  .buddy { height: clamp(110px, 15vw, 170px); }
 }
 
 @media (max-width: 400px) {
@@ -808,8 +841,8 @@ dialog.sheet[open],
   .stars-label { display: none; }
   .chip--solid { font-size: 12px; padding: 8px 10px; }
   .chip--round { width: 32px; height: 32px; font-size: 15px; }
-  .avatar svg { width: 26px; height: 26px; }
+  .avatar img { object-position: 50% 50%; }
   .topbar { min-height: 52px; gap: 6px; padding: 8px 10px; }
-  .buddy { height: 92px; bottom: 78px; right: 4px; }
+  .buddy { height: 120px; bottom: 96px; right: 0; }
   .pair { font-size: min(24vw, 20vh, 170px); }
 }

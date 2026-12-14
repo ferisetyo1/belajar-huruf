@@ -26,8 +26,8 @@ Audio diambil lewat `fetch`, jadi harus lewat server (buka `index.html` langsung
 - **Ganti teman** — tombol avatar di kanan atas membuka pilihan Bimo/Lala kapan saja.
 - **Posisi huruf** — pill `7 / 26` di kartu huruf.
 - **Musik latar** — "Playtime Bounce" (`assets/audio/bgm/playtime-bounce.mp3`) diputar berulang lewat `#bgm`; otomatis mengecil saat suara huruf berbunyi, berhenti saat tab disembunyikan, dan tombol note di topbar mematikan/menyalakan.
-- **Splash & ikon** — splash berlogo muncul sekali per sesi (maks. ~1,3 detik, untuk huruf/font siap); ikon `icon.svg` + PNG 192/512 dan `manifest.webmanifest` membuat game bisa dipasang ke home screen dengan ikon sendiri.
-- **Animasi** — karakter bernapas dan berkedip, mulut bergerak saat suara diputar, bintang terbang ke penghitung, sheet muncul dengan transisi. Semua dimatikan pada `prefers-reduced-motion`.
+- **Splash & ikon** — splash menampilkan Bimo & Lala melompat + bar loading berjalan, muncul sekali per sesi (maks. ~1,3 detik, untuk huruf/font siap); ikon `icon.svg` + PNG 192/512 dan `manifest.webmanifest` membuat game bisa dipasang ke home screen dengan ikon sendiri.
+- **Animasi** — karakter memakai pose sprite (diam, sapa, loncat, sorak, bicara, kaget) yang berganti dengan crossfade 0,32 detik: bicara saat suara berbunyi, sorak saat jawaban benar, kaget saat salah, dan aksi acak tiap ~7 detik. Kartu teman berganti pose saat disentuh. Semua dimatikan pada `prefers-reduced-motion`.
 - Keyboard: `←` `→` pindah huruf, `A–Z` lompat ke huruf, `Esc` tutup permainan.
 - Menghormati `prefers-reduced-motion`.
 
@@ -35,9 +35,10 @@ Audio diambil lewat `fetch`, jadi harus lewat server (buka `index.html` langsung
 
 | Berkas | Isi |
 | --- | --- |
-| `index.html` | struktur + sprite SVG (ikon, Bimo, Lala) |
-| `styles.css` | tema, layout responsif, komponen |
-| `game.js` | state, audio (WebAudio), permainan, tracing |
+| `index.html` | struktur + sprite ikon SVG |
+| `styles.css` | tema, layout responsif, komponen, animasi |
+| `game.js` | state, audio (WebAudio), pose karakter, permainan, tracing |
+| `assets/sprites/{bimo,lala}-*.png` | pose transparan hasil potong spritesheet 6×6: `idle`, `wave`, `cheer`, `jump`, `talk`, `uh`, `head` (avatar) |
 | `assets/audio/{bimo,lala}/*.mp3` | 91 klip per suara: nama huruf (`l0`), bunyi huruf (`s0`), kata (`w0`), pujian |
 | `assets/audio/bgm/playtime-bounce.mp3` | musik latar (loop, mengecil saat suara berbunyi) |
 | `design/taman-huruf.fig` | desain di FigCraft (frame desktop 1280 & mobile 390) |
@@ -48,5 +49,5 @@ Audio diambil lewat `fetch`, jadi harus lewat server (buka `index.html` langsung
 ## Catatan
 
 - **Suara dikopi** dari kebun-huruf sesuai permintaan; cek ulang lisensinya sebelum dipublikasikan.
-- Gambar benda memakai emoji sistem, karakter/UI digambar sendiri (SVG dari frame FigCraft).
+- Karakter memakai spritesheet 6×6 yang kamu berikan, dipotong `_sprites.js` (flood-fill latar putih, buang serpihan sel tetangga, satu kotak potong per karakter agar skala antar-pose konsisten). Gambar benda memakai emoji sistem.
 - Desain belum masuk ke Figma: impor `design/taman-huruf.fig` lalu pindahkan kedua frame ke file Figma proyek.
