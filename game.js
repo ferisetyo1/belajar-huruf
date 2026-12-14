@@ -440,7 +440,9 @@ document.querySelectorAll(".friend").forEach((b) => {
 $("openLetters").onclick = () => { buildGrid(); $("letters").showModal(); };
 $("switchFriend").onclick = () => pickFriend(true);
 
-$("openCreator").onclick = () => $("creator").showModal();
+document.querySelectorAll(".creator-btn").forEach((b) => {
+  b.onclick = () => $("creator").showModal();
+});
 $("closeCreator").onclick = () => $("creator").close();
 $("creator").onclick = (e) => { if (e.target === $("creator")) $("creator").close(); };
 $("closeLetters").onclick = () => { quiet(); $("letters").close(); };
