@@ -1,0 +1,16 @@
+{
+  "name": "Taman Huruf — belajar huruf A–Z",
+  "short_name": "Taman Huruf",
+  "description": "Game belajar huruf A–Z untuk anak: kenali huruf, gambar, dan tebalkan huruf.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EAFBE2",
+  "theme_color": "#B9E6FF",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

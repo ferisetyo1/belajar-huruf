@@ -501,3 +501,20 @@ addEventListener("visibilitychange", () => {
 render();
 $("music").setAttribute("aria-pressed", String(musicOn));
 pickFriend(true);
+
+const splash = $("splash");
+if (splash) {
+  let seen = false;
+  try { seen = sessionStorage.getItem("taman-huruf-splash") === "1"; } catch {}
+  if (seen) {
+    splash.remove();
+  } else {
+    const minShow = new Promise((r) => setTimeout(r, 1250));
+    const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+    Promise.all([minShow, fontsReady]).then(() => {
+      splash.classList.add("is-out");
+      setTimeout(() => splash.remove(), 480);
+      try { sessionStorage.setItem("taman-huruf-splash", "1"); } catch {}
+    });
+  }
+}
