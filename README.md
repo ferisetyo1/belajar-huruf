@@ -1,0 +1,41 @@
+# Taman Huruf
+
+Game belajar huruf A–Z untuk anak, mirip [kebun-huruf](https://yuksinau.web.id/kebun-huruf): pilih satu teman
+(Bimo / Lala), lalu jelajahi huruf besar–kecil, gambar, dan tiga permainan.
+
+Responsif: satu kolom di ponsel, dua kolom di desktop, tanpa scroll di layar desktop.
+
+## Jalankan
+
+```bash
+npm start        # http://localhost:4173
+```
+
+Audio diambil lewat `fetch`, jadi harus lewat server (buka `index.html` langsung akan mematikan suara).
+
+## Isi permainan
+
+- **Jelajah huruf** — Aa, gambar, kata, tombol ‹ › dan Dengarkan. Tombol `A–Z` membuka 26 huruf.
+- **Tebak huruf** — dengar, lalu pilih huruf yang benar.
+- **Gambar mana?** — pilih gambar untuk huruf yang disebut.
+- **Tebalkan** — tebalkan huruf di kanvas (bisa huruf besar/kecil), dinilai dari cakupan coretan.
+- **Bintang** — 1 bintang tiap 5 huruf baru dan tiap permainan selesai; progres huruf + teman disimpan di `localStorage`.
+- Keyboard: `←` `→` pindah huruf, `A–Z` lompat ke huruf, `Esc` tutup permainan.
+- Menghormati `prefers-reduced-motion`.
+
+## Berkas
+
+| Berkas | Isi |
+| --- | --- |
+| `index.html` | struktur + sprite SVG (ikon, Bimo, Lala) |
+| `styles.css` | tema, layout responsif, komponen |
+| `game.js` | state, audio (WebAudio), permainan, tracing |
+| `assets/audio/{bimo,lala}/*.mp3` | 91 klip per suara: nama huruf (`l0`), bunyi huruf (`s0`), kata (`w0`), pujian |
+| `design/taman-huruf.fig` | desain di FigCraft (frame desktop 1280 & mobile 390) |
+| `serve.js` | server statis tanpa dependensi |
+
+## Catatan
+
+- **Suara dikopi** dari kebun-huruf sesuai permintaan; cek ulang lisensinya sebelum dipublikasikan.
+- Gambar benda memakai emoji sistem, karakter/UI digambar sendiri (SVG dari frame FigCraft).
+- Desain belum masuk ke Figma: impor `design/taman-huruf.fig` lalu pindahkan kedua frame ke file Figma proyek.
