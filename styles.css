@@ -156,7 +156,25 @@ body.is-talking .primary .ico { animation: pulse .52s ease-in-out infinite alter
 
 .board { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: inherit; min-height: 0; }
 
-.topbar, .activities { grid-column: 1 / -1; }
+.topbar, .activities, .credit { grid-column: 1 / -1; }
+
+.credit {
+  margin: -6px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.credit a {
+  color: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.credit a:hover { color: var(--coral); }
 
 /* ---------- top bar ---------- */
 .topbar {
