@@ -156,45 +156,41 @@ body.is-talking .primary .ico { animation: pulse .52s ease-in-out infinite alter
 
 .board { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: inherit; min-height: 0; }
 
-.topbar, .activities, .credit { grid-column: 1 / -1; }
+.topbar, .activities { grid-column: 1 / -1; }
 
-.credit {
-  display: flex;
-  justify-content: center;
-  margin: -8px 0 0;
-}
-
+/* quiet, deliberately not pill-shaped: lives on the pick screen, far from play controls */
 .creator-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 14px 5px 5px;
+  gap: 7px;
+  margin-top: 18px;
+  padding: 4px 6px;
   border: 0;
-  border-radius: 999px;
-  background: #FFFDF6;
-  color: var(--ink);
+  border-radius: 8px;
+  background: none;
+  color: var(--ink-soft);
   font: inherit;
   font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: .01em;
-  box-shadow: 0 4px 14px #2A554026;
+  font-weight: 600;
   cursor: pointer;
-  transition: background .16s ease, box-shadow .16s ease, transform .12s ease;
+  transition: color .16s ease;
 }
-.creator-btn:hover { background: #fff; box-shadow: 0 8px 20px #2A554033; }
-.creator-btn:active { transform: scale(.97); }
+.creator-btn:hover { color: var(--ink); }
+.creator-btn:hover .tile { background: var(--ink); }
+.creator-btn:focus-visible { outline-offset: 2px; }
 
 .creator-btn .tile {
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 8px;
-  background: var(--ink);
+  width: 20px;
+  height: 20px;
+  border-radius: 7px;
+  background: #2A554099;
   color: var(--cream);
   font-family: var(--display);
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1;
+  transition: background .16s ease;
 }
 
 /* ---------- creator card ---------- */
@@ -646,6 +642,8 @@ dialog.sheet[open],
 
 .pick-card {
   width: min(560px, 100%);
+  max-height: 100%;
+  overflow: auto;
   padding: clamp(20px, 3vw, 36px);
   border-radius: var(--radius);
   background: var(--cream);
