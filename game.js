@@ -439,6 +439,10 @@ document.querySelectorAll(".friend").forEach((b) => {
 
 $("openLetters").onclick = () => { buildGrid(); $("letters").showModal(); };
 $("switchFriend").onclick = () => pickFriend(true);
+
+$("openCreator").onclick = () => $("creator").showModal();
+$("closeCreator").onclick = () => $("creator").close();
+$("creator").onclick = (e) => { if (e.target === $("creator")) $("creator").close(); };
 $("closeLetters").onclick = () => { quiet(); $("letters").close(); };
 $("letters").oncancel = quiet;
 $("letters").onclose = quiet;
@@ -477,7 +481,7 @@ $("toggleCase").onclick = () => {
 
 addEventListener("keydown", (e) => {
   if (e.target.closest("input, textarea") || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
-  if ($("letters").open || !$("activity").hidden || !$("pick").hidden) return;
+  if ($("letters").open || $("creator").open || !$("activity").hidden || !$("pick").hidden) return;
   if (e.key === "ArrowRight") { showLetter(idx + 1); e.preventDefault(); }
   else if (e.key === "ArrowLeft") { showLetter(idx - 1); e.preventDefault(); }
   else if (e.key === "Escape" && !$("activity").hidden) { $("activity").hidden = true; quiet(); }
