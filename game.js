@@ -532,9 +532,9 @@ render();
 $("music").setAttribute("aria-pressed", String(musicOn));
 pickFriend(true);
 
-// Decode every pose up front so the crossfade never waits on the network.
-for (const who of ["bimo", "lala"]) for (const pose of ["idle", "wave", "cheer", "jump", "talk", "uh", "head"]) {
-  new Image().src = `assets/sprites/${who}-${pose}.png`;
+// Decode the poses used in the first seconds; the rarer ones load when needed.
+for (const pose of ["idle", "wave", "talk", "cheer", "head"]) {
+  new Image().src = `assets/sprites/${person || "bimo"}-${pose}.png`;
 }
 
 const splash = $("splash");

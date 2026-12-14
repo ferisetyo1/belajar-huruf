@@ -178,12 +178,12 @@ ${cs}
 '@ -ReferencedAssemblies System.Drawing
 
 $dir = "__DIR__"
-$bimo = "__DL__\\sprite_6x6_versi_anak_cowo_87488ba5_2K.jpg"
-$lala = "__DL__\\sprite_6x6_7f302092_2K.jpg"
-$CW = 448; $CH = 252
+$bimo = "__DL__\\sprite_6x6_versi_anak_cowo_a726c400_2K.jpg"
+$lala = "__DL__\\sprite_6x6_4738d2a4_2K.jpg"
+$S = 341
 
-[Cut]::Build($bimo, @("bimo-idle","bimo-wave","bimo-cheer","bimo-jump","bimo-talk","bimo-uh"), @(0,2,0,2,3,0), @(0,0,3,2,4,4), $CW, $CH, $dir, 0, "bimo-head")
-[Cut]::Build($lala, @("lala-idle","lala-wave","lala-cheer","lala-jump","lala-talk","lala-uh"), @(5,0,0,2,4,2), @(0,0,3,3,4,4), $CW, $CH, $dir, 0, "lala-head")
+[Cut]::Build($bimo, @("bimo-idle","bimo-wave","bimo-cheer","bimo-jump","bimo-talk","bimo-uh"), @(0,2,3,3,5,4), @(0,0,2,1,4,3), $S, $S, $dir, 0, "bimo-head")
+[Cut]::Build($lala, @("lala-idle","lala-wave","lala-cheer","lala-jump","lala-talk","lala-uh"), @(0,4,0,3,3,3), @(0,0,2,1,5,2), $S, $S, $dir, 0, "lala-head")
 "done"
 `;
 

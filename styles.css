@@ -506,7 +506,7 @@ body.is-talking .primary .ico { animation: pulse .52s ease-in-out infinite alter
   right: clamp(0px, 1%, 20px);
   bottom: 106px;
   width: 0;
-  height: min(18vw, 25vh, 210px);
+  height: min(20vw, 30vh, 250px);
   transform-origin: 100% 100%;
   pointer-events: none;
 }
