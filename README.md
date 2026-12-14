@@ -25,6 +25,7 @@ Audio diambil lewat `fetch`, jadi harus lewat server (buka `index.html` langsung
 - **Bintang** — 1 bintang tiap 5 huruf baru dan tiap permainan selesai; progres huruf + teman disimpan di `localStorage`.
 - **Ganti teman** — tombol avatar di kanan atas membuka pilihan Bimo/Lala kapan saja.
 - **Posisi huruf** — pill `7 / 26` di kartu huruf.
+- **Musik latar** — "Playtime Bounce" (`assets/audio/bgm/playtime-bounce.mp3`) diputar berulang lewat `#bgm`; otomatis mengecil saat suara huruf berbunyi, berhenti saat tab disembunyikan, dan tombol note di topbar mematikan/menyalakan.
 - **Splash & ikon** — splash berlogo muncul sekali per sesi (maks. ~1,3 detik, untuk huruf/font siap); ikon `icon.svg` + PNG 192/512 dan `manifest.webmanifest` membuat game bisa dipasang ke home screen dengan ikon sendiri.
 - **Animasi** — karakter bernapas dan berkedip, mulut bergerak saat suara diputar, bintang terbang ke penghitung, sheet muncul dengan transisi. Semua dimatikan pada `prefers-reduced-motion`.
 - Keyboard: `←` `→` pindah huruf, `A–Z` lompat ke huruf, `Esc` tutup permainan.
@@ -38,6 +39,7 @@ Audio diambil lewat `fetch`, jadi harus lewat server (buka `index.html` langsung
 | `styles.css` | tema, layout responsif, komponen |
 | `game.js` | state, audio (WebAudio), permainan, tracing |
 | `assets/audio/{bimo,lala}/*.mp3` | 91 klip per suara: nama huruf (`l0`), bunyi huruf (`s0`), kata (`w0`), pujian |
+| `assets/audio/bgm/playtime-bounce.mp3` | musik latar (loop, mengecil saat suara berbunyi) |
 | `design/taman-huruf.fig` | desain di FigCraft (frame desktop 1280 & mobile 390) |
 | `icon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `manifest.webmanifest` | ikon aplikasi + manifest PWA (splash saat dibuka dari home screen) |
 | `flyer.html` + `design/flyer-taman-huruf.png` | flyer portofolio 1080×1350 (ekspor 2160×2700) |

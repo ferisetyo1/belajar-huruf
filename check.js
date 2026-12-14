@@ -28,3 +28,4 @@ for (const voice of ["bimo", "lala"]) for (const key of [voice, ...keys]) {
 }
 
 console.log(`ok — 26 huruf, ${26 * 3 + keys.length} klip × 2 suara`);
+assert(existsSync(`${__dirname}/assets/audio/bgm/playtime-bounce.mp3`), "musik latar hilang");

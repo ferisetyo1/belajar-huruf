@@ -37,30 +37,26 @@ function save() {
 /* ---------------- sound ---------------- */
 
 let ctx;
-let mix;
 let musicOn = true;
-let beat = 0;
-let nextBeat = 0;
-let loop;
+const BGM_VOL = 0.34;
+const bgm = $("bgm");
 const spoken = [];
 const cache = new Map();
 let audioBroken = false;
 
-function startSound() {
-  if (!ctx) {
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
-    mix = ctx.createGain();
-    mix.gain.value = musicOn ? 0.9 : 0;
-    mix.connect(ctx.destination);
-  }
-  if (ctx.state === "suspended") ctx.resume().catch(() => {});
-  if (!loop) {
-    nextBeat = ctx.currentTime + 0.1;
-    loop = setInterval(schedule, 90);
-  }
+function bgmPlay() {
+  if (!musicOn || document.hidden) return;
+  bgm.volume = BGM_VOL;
+  bgm.play().catch(() => {});
 }
 
-function note(freq, at, dur, vol, bus = mix, type = "sine") {
+function startSound() {
+  if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === "suspended") ctx.resume().catch(() => {});
+  bgmPlay();
+}
+
+function note(freq, at, dur, vol, bus = ctx.destination, type = "sine") {
   const o = ctx.createOscillator();
   const g = ctx.createGain();
   o.type = type;
@@ -73,26 +69,8 @@ function note(freq, at, dur, vol, bus = mix, type = "sine") {
   o.stop(at + dur + 0.03);
 }
 
-const CHORDS = [[261.6, 329.6, 392.0], [196.0, 246.9, 293.7], [220.0, 261.6, 329.6], [174.6, 220.0, 261.6]];
-const ARP = [0, 1, 2, 1, 2, 0, 1, 2];
-
-function schedule() {
-  if (!ctx || !musicOn || document.hidden || ctx.state !== "running") return;
-  if (nextBeat < ctx.currentTime) nextBeat = ctx.currentTime + 0.03;
-  while (nextBeat < ctx.currentTime + 0.25) {
-    const bar = Math.floor(beat / 8) % 4;
-    const chord = CHORDS[bar];
-    const at = nextBeat;
-    if (beat % 8 === 0) note(chord[0] / 2, at, 1.1, 0.1);
-    note(chord[ARP[beat % 8]], at, 0.5, 0.045, mix, "triangle");
-    nextBeat += 0.34;
-    beat++;
-  }
-}
-
 function duck(talking) {
-  if (!ctx) return;
-  mix.gain.setTargetAtTime(musicOn ? (talking ? 0.45 : 0.9) : 0, ctx.currentTime, 0.09);
+  bgm.volume = musicOn ? (talking ? BGM_VOL * 0.35 : BGM_VOL) : 0;
 }
 
 function bell() {
@@ -456,11 +434,11 @@ $("item").onclick = () => { pop($("item"), "shake"); say(`w${idx}`); };
 $("pair").onclick = () => { pop($("pair")); say(`l${idx}`); };
 
 $("music").onclick = () => {
-  startSound();
   musicOn = !musicOn;
   $("music").setAttribute("aria-pressed", String(musicOn));
   $("music").setAttribute("aria-label", musicOn ? "Matikan musik" : "Nyalakan musik");
-  duck(false);
+  if (musicOn) startSound(); else bgm.pause();
+  duck(document.body.classList.contains("is-talking"));
 };
 
 document.querySelectorAll("[data-mode]").forEach((b) => {
@@ -491,9 +469,14 @@ addEventListener("keydown", (e) => {
 });
 
 addEventListener("visibilitychange", () => {
-  if (!ctx) return;
-  if (document.hidden) { quiet(); ctx.suspend().catch(() => {}); }
-  else ctx.resume().catch(() => {});
+  if (document.hidden) {
+    quiet();
+    bgm.pause();
+    if (ctx) ctx.suspend().catch(() => {});
+  } else {
+    if (musicOn && person) bgmPlay();
+    if (ctx) ctx.resume().catch(() => {});
+  }
 });
 
 /* ---------------- boot ---------------- */
