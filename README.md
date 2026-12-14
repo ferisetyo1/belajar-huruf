@@ -32,6 +32,7 @@ Audio diambil lewat `fetch`, jadi harus lewat server (buka `index.html` langsung
 | `game.js` | state, audio (WebAudio), permainan, tracing |
 | `assets/audio/{bimo,lala}/*.mp3` | 91 klip per suara: nama huruf (`l0`), bunyi huruf (`s0`), kata (`w0`), pujian |
 | `design/taman-huruf.fig` | desain di FigCraft (frame desktop 1280 & mobile 390) |
+| `flyer.html` + `design/flyer-taman-huruf.png` | flyer portofolio 1080×1350 (ekspor 2160×2700) |
 | `serve.js` | server statis tanpa dependensi |
 
 ## Catatan
